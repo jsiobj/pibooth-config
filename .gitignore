@@ -5,3 +5,5 @@
 /database
 /cache
 /config/*.json_backup*
+.lgd*
+/userdata/demoassets
