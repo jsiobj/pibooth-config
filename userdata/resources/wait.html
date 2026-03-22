@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Démarrage...</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .spinner {
+      width: 60px; height: 60px;
+      border: 6px solid #444;
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    async function check() {
+      try {
+        const r = await fetch('http://localhost:8000/', { mode: 'no-cors' });
+        window.location.href = 'http://localhost:8000/';
+      } catch {
+        setTimeout(check, 2000);
+      }
+    }
+    setTimeout(check, 3000);
+  </script>
+</head>
+<body>
+  <div class="spinner"></div>
+  <h1 style="margin-top:2rem; font-size:1.5rem;">Photobooth en cours de démarrage…</h1>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "gpio_lights": [
+    {
+      "enable": true,
+      "description": "Warm LEDs",
+      "gpio_pin": 12,
+      "active_high": true,
+      "events": [
+        "on@countdown_start",
+        "off@after_capture"
+      ]
+    },
+    {
+      "enable": true,
+      "description": "Cold LEDs",
+      "gpio_pin": 13,
+      "active_high": true,
+      "events": [
+        "on@countdown_start",
+        "off@after_capture"
+      ]
+    }
+  ]
+}

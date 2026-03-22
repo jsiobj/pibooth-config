@@ -1,0 +1,7 @@
+/tmp
+/recycle
+/media
+/log
+/database
+/cache
+/config/*.json_backup*

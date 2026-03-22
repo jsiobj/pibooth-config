@@ -1,0 +1,35 @@
+{
+  "common": {
+    "enabled": true,
+    "full_sync_interval": 5,
+    "enabled_share_links": true,
+    "enabled_custom_qr_url": true,
+    "custom_qr_url": "http://pibooth:8000/media/full/{identifier}"
+  },
+  "rclone_client_config": {
+    "rclone_enable_logging": true,
+    "rclone_log_level": "NOTICE",
+    "use_local_config_file": false,
+    "local_config_file": "./config/rclone.conf",
+    "rclone_transfers": 4,
+    "rclone_checkers": 4,
+    "enable_webui": true
+  },
+  "remotes": [
+    {
+      "enabled": false,
+      "description": "demo localremote",
+      "name": "/",
+      "subdir": "tmp/localsync",
+      "enable_immediate_sync": true,
+      "enable_regular_sync": true,
+      "enable_sharepage_sync": true,
+      "shareconfig": {
+        "enabled": false,
+        "manual_public_link": null,
+        "use_sharepage": true,
+        "sharepage_url": null
+      }
+    }
+  ]
+}

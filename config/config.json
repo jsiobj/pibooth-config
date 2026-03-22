@@ -1,0 +1,150 @@
+{
+  "common": {
+    "admin_password": "0000",
+    "logging_level": "ERROR",
+    "users_delete_to_recycle_dir": true
+  },
+  "actions": {
+    "image": [
+      {
+        "name": "Capture single image",
+        "jobcontrol": {
+          "countdown_capture": 2.0
+        },
+        "processing": {
+          "remove_background": false,
+          "fill_background_enable": false,
+          "fill_background_color": "#2d68c4",
+          "img_background_enable": false,
+          "img_background_file": "userdata/demoassets/backgrounds/background.jpg",
+          "image_filter": "original",
+          "img_frame_enable": false,
+          "img_frame_file": "userdata/demoassets/frames/frame_image_photobooth-app.png",
+          "texts_enable": true,
+          "texts": [
+            {
+              "text": "Visit photobooth-app.org and build yours!",
+              "pos_x": 1300,
+              "pos_y": 1250,
+              "rotate": 0,
+              "font_size": 30,
+              "font": "userdata/demoassets/fonts/Roboto-Bold.ttf",
+              "color": "#333"
+            }
+          ]
+        },
+        "trigger": {
+          "ui_trigger": {
+            "show_button": true,
+            "title": "Image",
+            "icon": "photo_camera",
+            "use_custom_color": false,
+            "custom_color": "#196cb0"
+          },
+          "keyboard_trigger": {
+            "keycode": "i"
+          },
+          "gpio_trigger": {
+            "pin": "17",
+            "trigger_on": "released"
+          }
+        }
+      }
+    ],
+    "collage": [],
+    "animation": [],
+    "video": [],
+    "multicamera": []
+  },
+  "share": {
+    "sharing_enabled": true,
+    "actions": []
+  },
+  "mediaprocessing": {
+    "full_still_length": 1500,
+    "preview_still_length": 1200,
+    "thumbnail_still_length": 400,
+    "video_bitrate": 3000,
+    "video_compatibility_mode": true,
+    "remove_background_model": "modnet",
+    "fileformat_animations": "webp",
+    "fileformat_multicamera": "mp4"
+  },
+  "uisettings": {
+    "PRIMARY_COLOR": "#196cb0",
+    "SECONDARY_COLOR": "#4283b8",
+    "theme": "system",
+    "show_gallery_on_frontpage": true,
+    "show_admin_on_frontpage": false,
+    "admin_button_invisible": true,
+    "show_frontpage_timeout": 5,
+    "enable_automatic_slideshow": false,
+    "show_automatic_slideshow_timeout": 300,
+    "enable_livestream_when_idle": true,
+    "enable_livestream_when_active": true,
+    "livestream_mirror_effect": true,
+    "livestream_blurredbackground": true,
+    "livestream_blurredbackground_high_framerate": false,
+    "enable_livestream_frameoverlay": true,
+    "livestream_frameoverlay_image": "userdata/demoassets/frames/frame_image_photobooth-app.png",
+    "livestream_frameoverlay_mirror_effect": false,
+    "FRONTPAGE_TEXT": "<div class=\"fixed-center text-h2 text-weight-bold text-center text-white\" style=\"text-shadow: 4px 4px 4px #666;\">Appuyer sur le bouton !📷</div>",
+    "TAKEPIC_MSG_TIME": 0.5,
+    "TAKEPIC_MSG_TEXT": "😃",
+    "AUTOCLOSE_NEW_ITEM_ARRIVED": 30,
+    "GALLERY_EMPTY_MSG": "<div class=\"fixed-center text-h2 text-weight-bold text-center text-white\" style=\"text-shadow: 4px 4px 4px #666;\">Empty, Zero, Nada! 🤷‍♂️<br>Appuyez sur le bouton !<br>📷💕</div>",
+    "gallery_show_qrcode": true,
+    "qrcode_text_above": "👋 Download your photo!",
+    "qrcode_text_below": "Scan above code with your phone.",
+    "qrcode_link_codes": false,
+    "gallery_show_filter": false,
+    "gallery_show_download": false,
+    "gallery_show_delete": true,
+    "gallery_show_shareprint": false
+  },
+  "backends": {
+    "enable_livestream": true,
+    "retry_capture": 3,
+    "countdown_camera_capture_offset": 0.2,
+    "index_backend_stills": 0,
+    "index_backend_video": 0,
+    "index_backend_multicam": 0,
+    "group_backends": [
+      {
+        "enabled": true,
+        "description": "PiCamera2",
+        "backend_config": {
+          "orientation": "1: 0°",
+          "backend_type": "Picamera2",
+          "camera_num": 0,
+          "CAPTURE_CAM_RESOLUTION_WIDTH": 4608,
+          "CAPTURE_CAM_RESOLUTION_HEIGHT": 2592,
+          "PREVIEW_CAM_RESOLUTION_WIDTH": 2304,
+          "PREVIEW_CAM_RESOLUTION_HEIGHT": 1296,
+          "LIVEVIEW_RESOLUTION_WIDTH": 1152,
+          "LIVEVIEW_RESOLUTION_HEIGHT": 648,
+          "framerate_still_mode": 10,
+          "framerate_video_mode": 25,
+          "frame_skip_count": 2,
+          "optimized_lowlight_short_exposure": false,
+          "videostream_quality": "MEDIUM",
+          "original_still_quality": 90
+        }
+      }
+    ]
+  },
+  "hardwareinputoutput": {
+    "keyboard_input_enabled": false,
+    "gpio_enabled": true,
+    "gpio_pin_shutdown": 0,
+    "gpio_pin_reboot": 0,
+    "gpio_pin_job_next": 0,
+    "gpio_pin_job_reject": 0,
+    "gpio_pin_job_abort": 0
+  },
+  "misc": {
+    "secret_key": "ThisIsTheDefaultSecret",
+    "cmd_shutdown": "shutdown now",
+    "cmd_reboot": "reboot"
+  }
+}
