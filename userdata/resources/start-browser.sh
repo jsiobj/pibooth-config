@@ -37,4 +37,4 @@ chromium \
     --js-flags="--max-old-space-size=128" \
     --enable-gpu-rasterization \
     --enable-zero-copy \
-    "file:///home/pibooth/photobooth-data/userdata/resources/wait.html"
+    "file:///home/pibooth/pibooth/userdata/resources/wait.html"

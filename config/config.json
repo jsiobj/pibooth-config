@@ -60,6 +60,17 @@
     "sharing_enabled": true,
     "actions": []
   },
+  "qrshare": {
+    "enabled": false,
+    "shareservice_url": "https://photobooth-app.org/extras/shareservice-landing/",
+    "shareservice_apikey": "changedefault!",
+    "enabled_custom": false,
+    "share_custom_qr_url": "http://pibooth:8000/download/#?url=http://pibooth:8000/media/full/{identifier}"
+  },
+  "filetransfer": {
+    "enabled": false,
+    "target_folder_name": "photobooth"
+  },
   "mediaprocessing": {
     "full_still_length": 1500,
     "preview_still_length": 1200,

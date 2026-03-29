@@ -1,0 +1,14 @@
+[Unit]
+Description=Photobooth Browser
+After=network.target graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStart=/bin/bash /home/pibooth/pibooth/userdata/resources/start-browser.sh
+Restart=on-abort
+
+[Install]
+WantedBy=default.target
