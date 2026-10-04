@@ -1,0 +1,43 @@
+{
+  "common": {
+    "enabled": true,
+    "full_sync_interval": 5,
+    "usb_drive_change_monitor": true,
+    "enabled_share_links": true,
+    "enabled_custom_qr_url": true,
+    "custom_qr_url": "http://pibooth:8000/sharepage/#?url=http://pibooth:8000/media/full/{identifier}"
+  },
+  "rclone_config": {
+    "rclone_enable_logging": false,
+    "rclone_log_level": "NOTICE",
+    "rclone_transfers": 4,
+    "rclone_checkers": 4,
+    "enable_webui": true
+  },
+  "remotes": [
+    {
+      "enabled": true,
+      "description": "usb",
+      "name": "/",
+      "subdir": "mnt/pibooth",
+      "copy_only_mode": false,
+      "enable_immediate_sync": true,
+      "enable_regular_sync": true,
+      "enable_sharepage_sync": true,
+      "shareconfig": {
+        "enabled": false,
+        "manual_public_link": null,
+        "use_sharepage": true,
+        "sharepage_url": null
+      }
+    }
+  ],
+  "ondemandshareconfig": {
+    "enabled": false,
+    "description": "demo localremote",
+    "name": "/",
+    "subdir": "var/www/html/ondemandshare/",
+    "apikey": "16bb2e60",
+    "baseurl": "http://localhost/ondemandshare/"
+  }
+}

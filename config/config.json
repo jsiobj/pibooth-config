@@ -16,11 +16,14 @@
           "fill_background_enable": false,
           "fill_background_color": "#2d68c4",
           "img_background_enable": false,
-          "img_background_file": "userdata/demoassets/backgrounds/background.jpg",
+          "img_background_file": null,
           "image_filter": "original",
-          "img_frame_enable": false,
-          "img_frame_file": "userdata/demoassets/frames/frame_image_photobooth-app.png",
-          "texts_enable": true,
+          "img_frame": {
+            "enable": true,
+            "image": "userdata/vic/PiBooth VIC Overlay.png",
+            "mirror_effect": false
+          },
+          "texts_enable": false,
           "texts": [
             {
               "text": "Visit photobooth-app.org and build yours!",
@@ -60,17 +63,6 @@
     "sharing_enabled": true,
     "actions": []
   },
-  "qrshare": {
-    "enabled": false,
-    "shareservice_url": "https://photobooth-app.org/extras/shareservice-landing/",
-    "shareservice_apikey": "changedefault!",
-    "enabled_custom": false,
-    "share_custom_qr_url": "http://pibooth:8000/download/#?url=http://pibooth:8000/media/full/{identifier}"
-  },
-  "filetransfer": {
-    "enabled": false,
-    "target_folder_name": "photobooth"
-  },
   "mediaprocessing": {
     "full_still_length": 1500,
     "preview_still_length": 1200,
@@ -82,12 +74,12 @@
     "fileformat_multicamera": "mp4"
   },
   "uisettings": {
-    "PRIMARY_COLOR": "#196cb0",
-    "SECONDARY_COLOR": "#4283b8",
+    "PRIMARY_COLOR": "#ff6f00",
+    "SECONDARY_COLOR": "#ff8000",
     "theme": "system",
     "show_gallery_on_frontpage": true,
     "show_admin_on_frontpage": false,
-    "admin_button_invisible": true,
+    "admin_button_invisible": false,
     "show_frontpage_timeout": 5,
     "enable_automatic_slideshow": false,
     "show_automatic_slideshow_timeout": 300,
@@ -96,24 +88,27 @@
     "livestream_mirror_effect": true,
     "livestream_blurredbackground": true,
     "livestream_blurredbackground_high_framerate": false,
-    "enable_livestream_frameoverlay": true,
-    "livestream_frameoverlay_image": "userdata/demoassets/frames/frame_image_photobooth-app.png",
-    "livestream_frameoverlay_mirror_effect": false,
-    "FRONTPAGE_TEXT": "<div class=\"fixed-center text-h2 text-weight-bold text-center text-white\" style=\"text-shadow: 4px 4px 4px #666;\">Appuyer sur le bouton !📷</div>",
+    "livestream_frameoverlay": {
+      "enable": true,
+      "image": "userdata/vic/PiBooth VIC.png",
+      "mirror_effect": true
+    },
+    "FRONTPAGE_TEXT": "<div class=\"fixed-center text-h2 text-weight-bold text-center text-white\" style=\"text-shadow: 4px 4px 4px #666;\">Appuyer sur le bouton !</div>",
     "TAKEPIC_MSG_TIME": 0.5,
     "TAKEPIC_MSG_TEXT": "😃",
     "AUTOCLOSE_NEW_ITEM_ARRIVED": 30,
     "GALLERY_EMPTY_MSG": "<div class=\"fixed-center text-h2 text-weight-bold text-center text-white\" style=\"text-shadow: 4px 4px 4px #666;\">Empty, Zero, Nada! 🤷‍♂️<br>Appuyez sur le bouton !<br>📷💕</div>",
     "gallery_show_qrcode": true,
     "qrcode_text_above": "👋 Download your photo!",
-    "qrcode_text_below": "Scan above code with your phone.",
+    "qrcode_text_below": "Télécharger la photo",
     "qrcode_link_codes": false,
     "gallery_show_filter": false,
     "gallery_show_download": false,
     "gallery_show_delete": true,
-    "gallery_show_shareprint": false
+    "gallery_show_shareprint": false,
+    "itempresenter_show_trigger_last_action_again": true
   },
-  "backends": {
+  "cameras": {
     "enable_livestream": true,
     "retry_capture": 3,
     "countdown_camera_capture_offset": 0.2,
@@ -126,6 +121,8 @@
         "description": "PiCamera2",
         "backend_config": {
           "orientation": "1: 0°",
+          "camera_standby_when_inactive": true,
+          "camera_standby_when_inactive_time": 30,
           "backend_type": "Picamera2",
           "camera_num": 0,
           "CAPTURE_CAM_RESOLUTION_WIDTH": 4608,
@@ -154,7 +151,7 @@
     "gpio_pin_job_abort": 0
   },
   "misc": {
-    "secret_key": "ThisIsTheDefaultSecret",
+    "secret": "2e7522d6d90c437fb7f718d705d473b1",
     "cmd_shutdown": "shutdown now",
     "cmd_reboot": "reboot"
   }
